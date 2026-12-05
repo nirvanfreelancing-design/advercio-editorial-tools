@@ -1,0 +1,86 @@
+name: Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: PHP ${{ matrix.php }} — lint, PHPCS, PHPStan, PHPUnit
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '8.2', '8.3', '8.4' ]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+
+      - name: Validate composer.json
+        run: composer validate --strict --no-check-publish
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: PHP syntax check
+        run: composer run lint
+
+      - name: Coding standards (PHPCS)
+        run: composer run phpcs
+
+      - name: Static analysis (PHPStan)
+        run: composer run phpstan
+
+      - name: Unit tests (isolated, WordPress stubbed)
+        run: composer run test
+
+      - name: JavaScript syntax check
+        run: node --check admin/js/admin.js
+
+  integration:
+    name: WordPress integration smoke test (SQLite)
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: advercio-editorial-tools
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_sqlite, sqlite3, mbstring
+          coverage: none
+          tools: composer:v2
+
+      - name: Install runtime dependencies
+        working-directory: advercio-editorial-tools
+        run: composer install --no-dev --no-interaction --no-progress --prefer-dist
+
+      - name: Set up disposable WordPress on SQLite
+        run: bash advercio-editorial-tools/bin/setup-test-wordpress.sh "$RUNNER_TEMP/wordpress" "$GITHUB_WORKSPACE/advercio-editorial-tools"
+
+      - name: Run integration smoke test
+        env:
+          AET_SMOKE_DISPOSABLE: '1'
+        run: php advercio-editorial-tools/tests/Integration/smoke-test.php "$RUNNER_TEMP/wordpress"
+
+      - name: Fail on PHP notices from the plugin
+        run: |
+          if [ -f "$RUNNER_TEMP/wordpress/debug.log" ] && grep -n "advercio-editorial-tools" "$RUNNER_TEMP/wordpress/debug.log"; then
+            echo "The plugin logged PHP notices/warnings (above)."; exit 1
+          fi

@@ -1,0 +1,16 @@
+/vendor/
+/node_modules/
+/build/
+/dist/
+/.phpunit.cache/
+/.phpunit.result.cache
+/tests/wp/
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env
+.env.*
+auth.json

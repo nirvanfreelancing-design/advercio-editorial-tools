@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<ruleset name="Advercio Editorial Tools">
+	<description>WordPress Coding Standards for Advercio Editorial Tools.</description>
+
+	<file>.</file>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/build/*</exclude-pattern>
+	<exclude-pattern>/dist/*</exclude-pattern>
+	<exclude-pattern>/tests/*</exclude-pattern>
+	<exclude-pattern>*.js</exclude-pattern>
+	<exclude-pattern>*.css</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+	<arg name="parallel" value="8"/>
+
+	<config name="testVersion" value="8.2-"/>
+	<config name="minimum_wp_version" value="6.4"/>
+
+	<rule ref="WordPress">
+		<!-- Class files follow the class-*.php naming; the autoloader maps namespaced names to it. -->
+		<exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
+		<!-- Editorial data lives in custom tables (see README "Data model"); every query is prepared. -->
+		<exclude name="WordPress.DB.DirectDatabaseQuery.DirectQuery"/>
+		<exclude name="WordPress.DB.DirectDatabaseQuery.NoCaching"/>
+		<!-- Table names come from $wpdb->prefix plus fixed suffixes, never from input. -->
+		<exclude name="WordPress.DB.PreparedSQL.InterpolatedNotPrepared"/>
+		<!-- Meta lookups only use the plugin's own indexed-by-key meta (_aet_reporter_id etc.). -->
+		<exclude name="WordPress.DB.SlowDBQuery"/>
+		<!-- Large limits are deliberate, bounded, ids-only lookups (calendar window, per-user stats). -->
+		<exclude name="WordPress.WP.PostsPerPage"/>
+		<!-- Coding-style choices: modern short arrays/ternaries allowed, short doc summaries optional. -->
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax.Found"/>
+		<exclude name="Universal.Operators.DisallowShortTernary.Found"/>
+		<exclude name="Generic.Commenting.DocComment.MissingShort"/>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="advercio-editorial-tools"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="aet_view_dashboard"/>
+				<element value="aet_view_assignments"/>
+				<element value="aet_view_all_assignments"/>
+				<element value="aet_create_assignments"/>
+				<element value="aet_manage_assignments"/>
+				<element value="aet_work_assignments"/>
+				<element value="aet_submit_articles"/>
+				<element value="aet_review_articles"/>
+				<element value="aet_approve_articles"/>
+				<element value="aet_schedule_articles"/>
+				<element value="aet_view_calendar"/>
+				<element value="aet_manage_reporters"/>
+				<element value="aet_view_private_contact"/>
+				<element value="aet_view_private_notes"/>
+				<element value="aet_manage_corrections"/>
+				<element value="aet_view_reports"/>
+				<element value="aet_export_reports"/>
+				<element value="aet_view_activity_log"/>
+				<element value="aet_manage_settings"/>
+				<element value="aet_view_assignment"/>
+				<element value="aet_edit_assignment"/>
+				<element value="aet_work_assignment"/>
+				<element value="aet_submit_post"/>
+				<element value="aet_review_post"/>
+				<element value="aet_approve_post"/>
+				<element value="aet_schedule_post"/>
+				<element value="aet_correct_post"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="aet_"/>
+				<element value="Advercio\EditorialTools"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="PHPCompatibilityWP"/>
+</ruleset>

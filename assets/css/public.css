@@ -1,0 +1,16 @@
+/* Advercio Editorial Tools — public styles (profiles, bylines, corrections). */
+.aet-profile { margin: 1.5em 0; }
+.aet-profile__header { display: flex; gap: 1em; align-items: center; margin-bottom: 1em; }
+.aet-profile__photo { border-radius: 50%; width: 96px; height: 96px; object-fit: cover; }
+.aet-profile__designation { margin: 0; font-weight: 600; color: #142b45; }
+.aet-profile__department { margin: 0; color: #5f6b7a; }
+.aet-profile__links { list-style: none; margin: 0.5em 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75em; }
+.aet-profile__links a { color: #ed7015; }
+.aet-profile__articles ul { padding-left: 1.2em; }
+.aet-profile__articles time { color: #5f6b7a; font-size: 0.85em; margin-left: 0.4em; }
+.aet-byline { font-size: 0.95em; }
+.aet-byline__role { color: #5f6b7a; }
+.aet-corrections { margin: 1.5em 0; padding: 0.75em 1em; border-left: 4px solid #a51d16; background: #fbf3f2; }
+.aet-correction { margin: 0.25em 0; }
+.aet-correction strong { color: #a51d16; }
+.aet-correction time { font-weight: 600; }
