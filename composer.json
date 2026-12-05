@@ -25,7 +25,7 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Advercio\\EditorialTools\\Tests\\": "tests/"
+            "Advercio\\EditorialTools\\Tests\\Unit\\": "tests/Unit/"
         }
     },
     "config": {
@@ -42,7 +42,7 @@
         "lint": "find . -path ./vendor -prune -o -path ./node_modules -prune -o -path ./build -prune -o -path ./dist -prune -o -name '*.php' -print0 | xargs -0 -n1 -P4 php -l",
         "phpcs": "phpcs",
         "phpcbf": "phpcbf",
-        "phpstan": "phpstan analyse --memory-limit=1G",
+        "phpstan": "phpstan analyse --memory-limit=2G",
         "test": "phpunit --testsuite unit"
     }
 }
