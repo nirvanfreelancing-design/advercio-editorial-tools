@@ -4,7 +4,7 @@ Newsroom management and editorial workflow for WordPress: reporter profiles, ass
 
 - **Developer:** Advercio
 - **Requires:** WordPress 6.4+, PHP 8.2+
-- **Tested with:** WordPress 6.9.4 on PHP 8.3 (see [Testing](#testing))
+- **Tested with:** WordPress 6.4.15 and 6.9.4, MariaDB 10.11 and SQLite, PHP 8.3; CI adds PHP 8.2/8.4 and MySQL 8.0 (see [Testing](#testing))
 - **Licence:** GPL-2.0-or-later
 - **Text domain:** `advercio-editorial-tools` · **Namespace:** `Advercio\EditorialTools`
 
@@ -279,13 +279,17 @@ It creates and deletes data, so it refuses to run unless `AET_SMOKE_DISPOSABLE=1
 ```bash
 bin/setup-test-wordpress.sh /tmp/aet-wp "$PWD"     # disposable WordPress on SQLite
 AET_SMOKE_DISPOSABLE=1 php tests/Integration/smoke-test.php /tmp/aet-wp
+
+# or against a throwaway MySQL/MariaDB database (it is emptied first)
+TEST_DB=mysql TEST_DB_NAME=aet_test TEST_DB_USER=… TEST_DB_PASSWORD=… WP_VERSION=6.4.15 \
+  bin/setup-test-wordpress.sh /tmp/aet-wp "$PWD"
 ```
 
 The GitHub Actions workflow (`.github/workflows/tests.yml`) runs:
 - the quality checks on PHP 8.2, 8.3 and 8.4;
-- then the integration smoke test against WordPress on SQLite. That job fails if the plugin writes anything to `debug.log`.
+- then the integration smoke test on WordPress 6.4.15 and 6.9.4, with MySQL 8.0 and SQLite. Those jobs fail if the plugin writes anything to `debug.log`.
 
-SQLite is a stand-in for MySQL in CI. Before a production rollout, also follow [`docs/STAGING-CHECKLIST.md`](docs/STAGING-CHECKLIST.md) on a staging copy of your real site, with MySQL or MariaDB, your theme and your plugins.
+The smoke test also checks outgoing email: it captures `wp_mail()` through `pre_wp_mail`, so nothing is sent. Before a production rollout, also follow [`docs/STAGING-CHECKLIST.md`](docs/STAGING-CHECKLIST.md) on a staging copy of your real site, with MySQL or MariaDB, your theme and your plugins.
 
 ## Building a release
 

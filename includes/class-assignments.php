@@ -587,8 +587,9 @@ final class Assignments {
 	 * @param int    $id     Assignment ID.
 	 * @param string $status Status.
 	 * @param string $note   Note.
+	 * @param bool   $notify Send the "assignment status" notification.
 	 */
-	public static function set_status( int $id, string $status, string $note = '' ): void {
+	public static function set_status( int $id, string $status, string $note = '', bool $notify = true ): void {
 		global $wpdb;
 		$assignment = self::get( $id );
 		if ( ! $assignment || $assignment['status'] === $status ) {
@@ -626,6 +627,11 @@ final class Assignments {
 			$assignment['title'],
 			$labels[ $status ] ?? $status
 		);
+		if ( ! $notify ) {
+			do_action( 'aet_assignment_status_changed', $id, $status, $assignment['status'] );
+			return;
+		}
+
 		Notifications::notify(
 			array( $assignment['assignee_id'], $assignment['editor_id'], $assignment['created_by'] ),
 			'assignment_changed',
@@ -857,7 +863,10 @@ final class Assignments {
 			'published'         => 'completed',
 		);
 		if ( isset( $map[ $state ] ) ) {
-			self::set_status( (int) $assignment['id'], $map[ $state ] );
+			// The article workflow already notifies the same people about these
+			// steps with its own event (and email preference); avoid a second
+			// message. Starting a review has no article-level notice, so keep it.
+			self::set_status( (int) $assignment['id'], $map[ $state ], '', 'under_review' === $state );
 		}
 	}
 

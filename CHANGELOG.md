@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-## [1.0.0] — Unreleased (pending maintainer approval)
+## [1.0.0] — 2026-12-05
 
 ### Added
 - Editorial dashboard with eight live statistics, role-aware sections and filters.
@@ -42,3 +42,6 @@ All notable changes to this project are documented here. The format follows [Kee
   - WordPress integration smoke test (SQLite);
   - PHPCS (WordPress Coding Standards + PHPCompatibilityWP) and PHPStan level 5;
   - GitHub Actions for tests and releases, a release ZIP builder and a POT generator.
+
+[Unreleased]: https://github.com/nirvanfreelancing-design/advercio-editorial-tools/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/nirvanfreelancing-design/advercio-editorial-tools/releases/tag/v1.0.0

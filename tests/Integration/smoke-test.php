@@ -54,6 +54,28 @@ if ( 'uninstall' === ( $argv[2] ?? '' ) ) {
 $_SERVER['REQUEST_URI'] = '/';
 require $wp_dir . '/wp-load.php';
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+// Capture outgoing email instead of sending it (core short-circuit filter).
+$aet_mail = array();
+add_filter(
+	'pre_wp_mail',
+	static function ( $short, $atts ) {
+		$GLOBALS['aet_mail'][] = $atts;
+		return true;
+	},
+	10,
+	2
+);
+
+/**
+ * Emails captured so far for an address.
+ *
+ * @param string $to Address.
+ * @return array<int,array<string,mixed>>
+ */
+function aet_mail_to( string $to ): array {
+	return array_values( array_filter( $GLOBALS['aet_mail'], static fn( $m ) => in_array( $to, (array) $m['to'], true ) ) );
+}
 require_once ABSPATH . 'wp-admin/includes/user.php';
 
 $aet_failures = 0;
@@ -221,6 +243,10 @@ $row = Assignments::get( (int) $assignment );
 aet_check( $reporter === (int) $row['assignee_id'], 'reporter profile implies assignee' );
 aet_check( 'assigned' === $row['status'], 'initial status is assigned' );
 aet_check( Notifications::unread_count( $reporter ) >= 1, 'reporter notified of assignment' );
+$mails = aet_mail_to( 'aet_smoke_reporter@example.org' );
+aet_check( 1 === count( $mails ), 'reporter emailed once about the assignment', $GLOBALS['aet_mail'] );
+aet_check( isset( $mails[0] ) && str_contains( (string) $mails[0]['subject'], 'Budget session coverage' ) || isset( $mails[0] ) && str_contains( (string) $mails[0]['message'], 'Budget session coverage' ), 'assignment email names the story', $mails );
+aet_check( 0 === count( aet_mail_to( 'aet_smoke_editor@example.org' ) ), 'acting editor is not emailed about their own action' );
 aet_check( abs( strtotime( $row['deadline'] . ' UTC' ) - strtotime( get_gmt_from_date( $deadline . ':00' ) . ' UTC' ) ) < 60, 'deadline stored in UTC from site-local input' );
 
 wp_set_current_user( $other );
@@ -274,8 +300,13 @@ aet_check( true === Revisions::respond( (int) $revision, 'Added two named source
 aet_check( 'submitted' === Workflow::get_state( (int) $post_id ), 'article resubmitted' );
 aet_check( 'pending' === get_post_status( $post_id ), 'post pending after resubmission' );
 
+update_user_meta( $reporter, Notifications::PREFS_META, array( 'article_approved' => false ) );
+$before_approval = count( aet_mail_to( 'aet_smoke_reporter@example.org' ) );
+$unread_before   = Notifications::unread_count( $reporter );
 wp_set_current_user( $editor );
 $response = aet_rest( 'POST', "/articles/{$post_id}/approve", array( 'comment' => 'Good to go.' ) );
+aet_check( $before_approval === count( aet_mail_to( 'aet_smoke_reporter@example.org' ) ), 'email preference opt-out respected', array_map( static fn( $m ) => $m['subject'], array_slice( aet_mail_to( 'aet_smoke_reporter@example.org' ), $before_approval ) ) );
+aet_check( Notifications::unread_count( $reporter ) > $unread_before, 'opted-out event still appears in the dashboard inbox' );
 aet_check( 200 === $response->get_status(), 'REST: editor approves (200)', $response->get_data() );
 aet_check( 'approved' === Workflow::get_state( (int) $post_id ), 'state is approved' );
 aet_check( 'pending' === get_post_status( $post_id ), 'approval does not publish by itself' );

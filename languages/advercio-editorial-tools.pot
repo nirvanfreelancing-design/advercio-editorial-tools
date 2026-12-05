@@ -107,11 +107,11 @@ msgstr ""
 msgid "Target category"
 msgstr ""
 
-#: admin/views/assignment-form.php:115 admin/views/assignments-list.php:45 admin/views/assignments-list.php:71 admin/views/assignments-list.php:97 includes/class-assignments.php:912 includes/class-reports.php:339
+#: admin/views/assignment-form.php:115 admin/views/assignments-list.php:45 admin/views/assignments-list.php:71 admin/views/assignments-list.php:97 includes/class-assignments.php:921 includes/class-reports.php:339
 msgid "Priority"
 msgstr ""
 
-#: admin/views/assignment-form.php:124 admin/views/assignment-view.php:56 admin/views/assignments-list.php:70 admin/views/assignments-list.php:99 admin/views/dashboard.php:188 includes/class-assignments.php:911 includes/class-reports.php:340
+#: admin/views/assignment-form.php:124 admin/views/assignment-view.php:56 admin/views/assignments-list.php:70 admin/views/assignments-list.php:99 admin/views/dashboard.php:188 includes/class-assignments.php:920 includes/class-reports.php:340
 msgid "Deadline"
 msgstr ""
 
@@ -145,7 +145,7 @@ msgstr ""
 msgid "Reference links (one per line)"
 msgstr ""
 
-#: admin/views/assignment-form.php:165 admin/views/assignment-view.php:107 includes/class-assignments.php:920
+#: admin/views/assignment-form.php:165 admin/views/assignment-view.php:107 includes/class-assignments.php:929
 msgid "Supporting documents"
 msgstr ""
 
@@ -185,7 +185,7 @@ msgstr ""
 msgid "Overdue"
 msgstr ""
 
-#: admin/views/assignment-view.php:50 admin/views/assignments-list.php:53 admin/views/assignments-list.php:98 includes/class-assignments.php:913 includes/class-reports.php:337
+#: admin/views/assignment-view.php:50 admin/views/assignments-list.php:53 admin/views/assignments-list.php:98 includes/class-assignments.php:922 includes/class-reports.php:337
 msgid "Assignee"
 msgstr ""
 
@@ -193,11 +193,11 @@ msgstr ""
 msgid "Unassigned"
 msgstr ""
 
-#: admin/views/assignment-view.php:54 admin/views/calendar.php:37 admin/views/corrections.php:27 admin/views/dashboard.php:48 includes/class-assignments.php:914 includes/class-reports.php:251
+#: admin/views/assignment-view.php:54 admin/views/calendar.php:37 admin/views/corrections.php:27 admin/views/dashboard.php:48 includes/class-assignments.php:923 includes/class-reports.php:251
 msgid "Editor"
 msgstr ""
 
-#: admin/views/assignment-view.php:58 admin/views/calendar.php:44 admin/views/dashboard.php:56 admin/views/reports.php:57 includes/class-assignments.php:918
+#: admin/views/assignment-view.php:58 admin/views/calendar.php:44 admin/views/dashboard.php:56 admin/views/reports.php:57 includes/class-assignments.php:927
 msgid "Category"
 msgstr ""
 
@@ -210,7 +210,7 @@ msgstr ""
 msgid "%s words"
 msgstr ""
 
-#: admin/views/assignment-view.php:67 includes/class-assignments.php:921
+#: admin/views/assignment-view.php:67 includes/class-assignments.php:930
 msgid "Linked article"
 msgstr ""
 
@@ -224,11 +224,11 @@ msgstr ""
 msgid "%1$s by %2$s"
 msgstr ""
 
-#: admin/views/assignment-view.php:91 admin/views/corrections.php:26 includes/class-assignments.php:915
+#: admin/views/assignment-view.php:91 admin/views/corrections.php:26 includes/class-assignments.php:924
 msgid "Description"
 msgstr ""
 
-#: admin/views/assignment-view.php:99 includes/class-assignments.php:919
+#: admin/views/assignment-view.php:99 includes/class-assignments.php:928
 msgid "Reference links"
 msgstr ""
 
@@ -320,7 +320,7 @@ msgstr ""
 msgid "Any"
 msgstr ""
 
-#: admin/views/assignments-list.php:60 admin/views/calendar.php:30 admin/views/dashboard.php:41 includes/class-assignments.php:922 includes/class-capabilities.php:165 includes/class-reporters.php:91 includes/class-reports.php:207
+#: admin/views/assignments-list.php:60 admin/views/calendar.php:30 admin/views/dashboard.php:41 includes/class-assignments.php:931 includes/class-capabilities.php:165 includes/class-reporters.php:91 includes/class-reports.php:207
 msgid "Reporter"
 msgstr ""
 
@@ -1364,7 +1364,7 @@ msgstr ""
 msgid "You cannot create assignments."
 msgstr ""
 
-#: includes/class-admin.php:118 includes/class-assignments.php:975 includes/class-calendar.php:257 includes/class-rest-api.php:246 includes/class-rest-api.php:296
+#: includes/class-admin.php:118 includes/class-assignments.php:984 includes/class-calendar.php:257 includes/class-rest-api.php:246 includes/class-rest-api.php:296
 msgid "Assignment not found."
 msgstr ""
 
@@ -1476,7 +1476,7 @@ msgstr ""
 msgid "Revision request cancelled."
 msgstr ""
 
-#: includes/class-admin.php:438 includes/class-assignments.php:968 includes/class-rest-api.php:45
+#: includes/class-admin.php:438 includes/class-assignments.php:977 includes/class-rest-api.php:45
 msgid "You do not have permission to do that."
 msgstr ""
 
@@ -1673,61 +1673,61 @@ msgid "You cannot move this assignment from “%1$s” to “%2$s”."
 msgstr ""
 
 #. translators: 1: title, 2: status.
-#: includes/class-assignments.php:625
+#: includes/class-assignments.php:626
 #, php-format
 msgid "“%1$s” is now %2$s."
 msgstr ""
 
 #. translators: %s: assignment title.
-#: includes/class-assignments.php:633
+#: includes/class-assignments.php:639
 #, php-format
 msgid "Assignment status: %s"
 msgstr ""
 
-#: includes/class-assignments.php:661
+#: includes/class-assignments.php:667
 msgid "This assignment is closed."
 msgstr ""
 
-#: includes/class-assignments.php:715
+#: includes/class-assignments.php:721
 msgid "The note is empty."
 msgstr ""
 
 #. translators: %s: assignment title.
-#: includes/class-assignments.php:724
+#: includes/class-assignments.php:730
 #, php-format
 msgid "New note on: %s"
 msgstr ""
 
-#: includes/class-assignments.php:887
+#: includes/class-assignments.php:896
 msgid "(edited)"
 msgstr ""
 
-#: includes/class-assignments.php:910
+#: includes/class-assignments.php:919
 msgid "Title"
 msgstr ""
 
-#: includes/class-assignments.php:916
+#: includes/class-assignments.php:925
 msgid "Instructions"
 msgstr ""
 
-#: includes/class-assignments.php:917
+#: includes/class-assignments.php:926
 msgid "Word count"
 msgstr ""
 
 #. translators: %s: comma-separated list of changed fields.
-#: includes/class-assignments.php:929
+#: includes/class-assignments.php:938
 #, php-format
 msgid "Changed: %s"
 msgstr ""
 
 #. translators: %s: priority.
-#: includes/class-assignments.php:941
+#: includes/class-assignments.php:950
 #, php-format
 msgid "Priority: %s"
 msgstr ""
 
 #. translators: %s: deadline.
-#: includes/class-assignments.php:946
+#: includes/class-assignments.php:955
 #, php-format
 msgid "Deadline: %s"
 msgstr ""
